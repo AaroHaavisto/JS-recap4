@@ -770,4 +770,58 @@ const restaurants = [
   },
 ];
 
-// your code here
+const target = document.getElementById('target');
+const modal = document.getElementById('restaurant-modal');
+const modalContent = document.getElementById('modal-content');
+const closeModalBtn = document.getElementById('close-modal');
+
+restaurants.sort(function (a, b) {
+  if (a.name < b.name) {
+    return -1;
+  }
+  if (a.name > b.name) {
+    return 1;
+  }
+  return 0;
+});
+
+for (let i = 0; i < restaurants.length; i++) {
+  const restaurant = restaurants[i];
+
+  const tr = document.createElement('tr');
+
+  const nameTd = document.createElement('td');
+  nameTd.textContent = restaurant.name;
+
+  const addressTd = document.createElement('td');
+  addressTd.textContent = restaurant.address;
+
+  tr.appendChild(nameTd);
+  tr.appendChild(addressTd);
+  target.appendChild(tr);
+
+  tr.addEventListener('click', function () {
+    const rows = document.querySelectorAll('#target tr');
+
+    for (let j = 0; j < rows.length; j++) {
+      rows[j].classList.remove('highlight');
+    }
+
+    tr.classList.add('highlight');
+
+    modalContent.innerHTML = `
+      <p><strong>Name:</strong> ${restaurant.name}</p>
+      <p><strong>Address:</strong> ${restaurant.address}</p>
+      <p><strong>Postal code:</strong> ${restaurant.postalCode}</p>
+      <p><strong>City:</strong> ${restaurant.city}</p>
+      <p><strong>Phone:</strong> ${restaurant.phone}</p>
+      <p><strong>Company:</strong> ${restaurant.company}</p>
+    `;
+
+    modal.showModal();
+  });
+}
+
+closeModalBtn.addEventListener('click', function () {
+  modal.close();
+});
